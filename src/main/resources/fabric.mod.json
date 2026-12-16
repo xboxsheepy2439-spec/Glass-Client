@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "glassclient",
+  "version": "${version}",
+  "name": "Glass Client",
+  "description": "Modular client-side QoL, shader rendering and single-player sandbox testing mod.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.glass.client.GlassClient"]
+  },
+  "mixins": ["glassclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
