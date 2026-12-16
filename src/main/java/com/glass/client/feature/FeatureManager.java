@@ -14,10 +14,16 @@ public final class FeatureManager {
         // Player & Inventory
         register(new SmartTool());
         register(new TotemReplenish());
+        register(new NoUseCooldown());
         // Movement
         register(new AutoSprint());
         register(new CreativeFlight());
         register(new StepAssist());
+        // Visuals
+        register(new FullBright());
+        // World
+        register(new QuickPearl());
+        register(new DummyEntity());
         // Combat (sandbox)
         register(new AutoSwing());
     }

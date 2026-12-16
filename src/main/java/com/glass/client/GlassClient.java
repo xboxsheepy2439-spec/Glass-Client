@@ -5,7 +5,9 @@ import com.glass.client.event.EventBus;
 import com.glass.client.event.events.TickEvent;
 import com.glass.client.feature.KeybindPoller;
 import com.glass.client.feature.FeatureManager;
+import com.glass.client.gui.GlassHudRenderer;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
@@ -32,6 +34,7 @@ public class GlassClient implements ClientModInitializer {
             KeybindPoller.poll(client);
             if (client.player != null && client.world != null) EventBus.INSTANCE.post(TickEvent.INSTANCE);
         });
+        HudRenderCallback.EVENT.register(GlassHudRenderer::render);
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> CONFIG.save());
         LOGGER.info("{} {} initialised with {} features", NAME, VERSION, FEATURES.getAll().size());
     }

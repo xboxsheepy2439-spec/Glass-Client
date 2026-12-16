@@ -61,4 +61,21 @@ public final class ConfigManager {
             GlassClient.LOGGER.error("Failed to load config", e);
         }
     }
+
+    public int[] getPos(String id, int dx, int dy) {
+        if (hudPositions.has(id)) {
+            try {
+                JsonArray a = hudPositions.getAsJsonArray(id);
+                return new int[]{a.get(0).getAsInt(), a.get(1).getAsInt()};
+            } catch (Exception ignored) {}
+        }
+        return new int[]{dx, dy};
+    }
+
+    public void setPos(String id, int x, int y) {
+        JsonArray a = new JsonArray();
+        a.add(x);
+        a.add(y);
+        hudPositions.add(id, a);
+    }
 }

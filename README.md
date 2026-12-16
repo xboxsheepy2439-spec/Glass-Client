@@ -1,8 +1,8 @@
 # Glass Client (Fabric 1.21.11)
 
-Batch 1: build system, GitHub Actions, event bus, feature/setting system, JSON persistence, keybind polling and six starter features.
-Pending batches: Render2DUtil + shaders, ClickGUI, Glass HUD, GlassSkinOverlay, remaining features and mixins.
+Batch 1: build system, event bus, feature/setting system, config, 6 features.
+Batch 2: Render2DUtil/AnimationUtil, ClickGUI (Right Shift), Glass HUD, FullBright, QuickPearl, DummyEntity, NoUseCooldown.
+Pending: GLSL shaders (blur, SDF rounded rect), GlassSkinOverlay, 3D features, packet/motion mixins, remaining features.
 
-NOTE: this was written without compiling (no network in the authoring sandbox). Run `./gradlew build` and fix any
-Yarn-mapping drift. Verify `yarn_mappings` in gradle.properties against https://fabricmc.net/develop.
-No local Gradle needed: the GitHub Actions workflow installs Gradle 8.14 and builds for you.
+Controls: Right Shift = open GUI. Left-click row = toggle, right-click = expand settings, middle-click = bind key.
+Right-click a number slider to type a value. Drag HUD elements while the GUI is open.
